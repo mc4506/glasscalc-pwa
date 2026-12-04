@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Calculator</title>
+<meta name="theme-color" content="#0c6575">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glass Calc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Glass calculator</h1>
+  <p>Deflection, stress and weight of monolithic, laminated and insulated glass under uniform pressure.</p>
+</header>
+<main>
+<form id="form" novalidate>
+  <div class="graphics"><img id="img-glass" alt=""><img id="img-case" alt=""></div>
+
+  <fieldset class="cases">
+    <legend>Support condition</legend>
+    <label><input type="radio" name="case" value="0" checked><span><b>Four sides simply supported</b>Classical plate theory</span></label>
+    <label><input type="radio" name="case" value="1"><span><b>Two sides simply supported</b>Two free edges, classical plate theory</span></label>
+    <label><input type="radio" name="case" value="2"><span><b>Cantilever</b>Beam equation</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Input</legend>
+    <div class="seg" role="radiogroup" aria-label="Units">
+      <label><input type="radio" name="unit" value="metric" checked><span>Metric</span></label>
+      <label><input type="radio" name="unit" value="imperial"><span>Imperial</span></label>
+    </div>
+    <label class="row">Uniform pressure <input id="pressure" type="number" inputmode="decimal" step="any" min="0" required><span class="u" id="u-pressure"></span></label>
+    <label class="row"><span id="l-width">Width</span> <input id="width" type="number" inputmode="decimal" step="any" min="0" required><span class="u u-len"></span></label>
+    <label class="row"><span id="l-length">Length</span> <input id="length" type="number" inputmode="decimal" step="any" min="0" required><span class="u u-len"></span></label>
+    <label class="row" id="tempRow" hidden>Interlayer temperature <select id="temp"></select></label>
+    <details>
+      <summary>Additional parameters</summary>
+      <label class="row">Probability of breakage <select id="pb"></select></label>
+      <label class="row">Poisson's ratio <select id="poisson"></select></label>
+      <label class="row">Load duration <select id="duration"></select></label>
+    </details>
+    <div id="iguBox">
+      <label class="row"><span>Insulated glass unit</span> <input id="igu" type="checkbox"></label>
+      <div class="seg" id="iguType" hidden>
+        <label><input type="radio" name="igu_type" value="0" checked><span>Double</span></label>
+        <label><input type="radio" name="igu_type" value="1"><span>Triple</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <div id="lites"></div>
+  <p id="error" role="alert" hidden></p>
+  <button type="submit">Solve</button>
+</form>
+
+<section id="results" aria-live="polite">
+  <p class="empty">Enter a pressure and the glass dimensions, then press Solve.</p>
+</section>
+</main>
+
+<details class="about">
+  <summary>About this calculator</summary>
+  <p>This calculator is intended as a preliminary design check of monolithic, laminated and insulated glass. The results are not appropriate for final or critical design. An ASTM E1300-16 load resistance analysis or a finite element analysis is recommended for those.</p>
+  <p>Deflection and stress for four-sided and two-sided simply supported plates use classical small-deflection plate theory (Navier solution) from Timoshenko and Woinowsky-Krieger, <i>Theory of plates and shells</i>. Cantilever results use beam equations. Allowable surface stress follows ASTM E1300-16, with a default load duration of 3 seconds and a default probability of breakage of 8/1000.</p>
+</details>
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
